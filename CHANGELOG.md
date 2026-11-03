@@ -1,5 +1,9 @@
 # Changelog
 
+# 8.0.1
+**Re-release 8.0.0**
+- Work items batch Api is missing in `v8.0.0`, re-releasing by bumping the version.
+
 # 8.0.0
 
 **Major breaking change**
