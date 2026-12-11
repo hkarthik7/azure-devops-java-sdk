@@ -11,6 +11,7 @@ import org.azd.build.types.Builds;
 import org.azd.build.types.Folder;
 import org.azd.enums.BuildQueryOrder;
 import org.azd.enums.BuildReason;
+import org.azd.enums.BuildStatus;
 import org.azd.enums.Instance;
 import org.azd.enums.QueuePriority;
 import org.azd.exceptions.AzDException;
@@ -24,7 +25,10 @@ import org.junit.Test;
 
 import java.io.File;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+
+import static org.junit.Assert.assertEquals;
 
 public class BuildsRequestBuilderTest {
     private static final SerializerContext serializer = InstanceFactory.createSerializerContext();
@@ -72,7 +76,17 @@ public class BuildsRequestBuilderTest {
     @Test
     public void shouldDeleteABuild() throws AzDException, InterruptedException {
         var newBuild = client.build().builds().queue(testConfiguration.properties.builds.definitionId);
-        Thread.sleep(5000);
+        long deadline = System.nanoTime() + TimeUnit.MINUTES.toNanos(10);
+        while (newBuild.getStatus() != BuildStatus.COMPLETED && System.nanoTime() < deadline) {
+            Thread.sleep(1000);
+            newBuild = client.build().builds().get(newBuild.getId());
+        }
+        assertEquals("Build did not complete within 10 minutes", BuildStatus.COMPLETED, newBuild.getStatus());
+        var leases = client.build().builds().getRetentionLeases(newBuild.getId()).getRetentionLeases();
+        if (leases != null && !leases.isEmpty()) {
+            client.build().builds().deleteRetentionLeases(
+                    leases.stream().mapToInt(lease -> lease.getLeaseId()).toArray());
+        }
         // Build will be deleted immediately.
         client.build().builds().delete(newBuild.getId());
     }
