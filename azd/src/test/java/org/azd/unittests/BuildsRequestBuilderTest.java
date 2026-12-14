@@ -418,7 +418,7 @@ public class BuildsRequestBuilderTest {
         }
     }
 
-    @Test(expected = AzDException.class)
+    @Test
     public void shouldGetBuildArtifactAsZip() throws AzDException {
         var buildId = client.build().builds().list().getBuildResults()
                 .stream()
