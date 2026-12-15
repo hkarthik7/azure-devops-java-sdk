@@ -24,6 +24,7 @@ import org.azd.pipelines.PipelinesBaseRequestBuilder;
 import org.azd.policy.PolicyRequestBuilder;
 import org.azd.release.ReleaseBaseRequestBuilder;
 import org.azd.security.SecurityRequestBuilder;
+import org.azd.securityroles.SecurityRolesRequestBuilder;
 import org.azd.serviceendpoint.ServiceEndpointRequestBuilder;
 import org.azd.servicehooks.ServiceHooksRequestBuilder;
 import org.azd.test.TestRequestBuilder;
@@ -316,6 +317,17 @@ public class BaseServiceClient implements AzDServiceClient {
     @Override
     public SecurityRequestBuilder security() throws AzDException {
         return new SecurityRequestBuilder(organizationUrl, accessTokenCredential);
+    }
+
+    /**
+     * Request builder for Security Roles APIs.
+     *
+     * @return Security roles request builder.
+     * @throws AzDException Default API exception handler.
+     */
+    @Override
+    public SecurityRolesRequestBuilder securityRoles() throws AzDException {
+        return new SecurityRolesRequestBuilder(organizationUrl, accessTokenCredential);
     }
 
     /**

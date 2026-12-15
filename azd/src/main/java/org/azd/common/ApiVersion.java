@@ -65,6 +65,7 @@ public abstract class ApiVersion {
     public static final String SEARCH_MEMBER_ENTITLEMENTS = "7.2-preview.3";
     public static final String IDENTITY = "7.2-preview.1";
     public static final String SECURITY = "7.2-preview.1";
+    public static final String SECURITY_ROLES = "7.2-preview.1";
     public static final String SERVICE_ENDPOINTS = "7.2-preview.4";
     public static final String SERVICE_HOOKS = "7.2-preview.1";
     public static final String TEST_ATTACHMENTS = "7.2-preview.1";

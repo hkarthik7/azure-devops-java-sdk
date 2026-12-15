@@ -9,6 +9,7 @@ import org.azd.build.types.RetentionLeases;
 import org.azd.common.ApiVersion;
 import org.azd.enums.*;
 import org.azd.exceptions.AzDException;
+import org.azd.helpers.Utils;
 
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
@@ -18,6 +19,8 @@ import java.util.function.Consumer;
  * Provides the functionality to manage Builds Api.
  */
 public class BuildsRequestBuilder extends BaseRequestBuilder {
+    private static final String RETENTION_LEASES_LOCATION_ID = "272051e4-9af1-45b5-ae22-8d960a5539d4";
+
     /**
      * Instantiates a new RequestBuilder instance and sets the default values.
      *
@@ -114,6 +117,26 @@ public class BuildsRequestBuilder extends BaseRequestBuilder {
                 .apiVersion(ApiVersion.BUILD_RETENTION_LEASES)
                 .build()
                 .executeAsync(RetentionLeases.class);
+    }
+
+    /**
+     * Removes specific retention leases.
+     *
+     * @param leaseIds IDs of the retention leases to remove.
+     * @return Completion future.
+     * @throws AzDException Default API exception handler.
+     */
+    public CompletableFuture<Void> deleteRetentionLeasesAsync(int... leaseIds) throws AzDException {
+        validateLeaseIds(leaseIds);
+        return builder()
+                .location(RETENTION_LEASES_LOCATION_ID)
+                .serviceEndpoint("resource", "leases")
+                .serviceEndpoint("leaseId", "")
+                .query("ids", Utils.toString(leaseIds))
+                .apiVersion(ApiVersion.BUILD_RETENTION_LEASES)
+                .DELETE()
+                .build()
+                .executePrimitiveAsync();
     }
 
     /**
@@ -262,6 +285,31 @@ public class BuildsRequestBuilder extends BaseRequestBuilder {
                 .apiVersion(ApiVersion.BUILD_RETENTION_LEASES)
                 .build()
                 .execute(RetentionLeases.class);
+    }
+
+    /**
+     * Removes specific retention leases.
+     *
+     * @param leaseIds IDs of the retention leases to remove.
+     * @return Completion result.
+     * @throws AzDException Default API exception handler.
+     */
+    public Void deleteRetentionLeases(int... leaseIds) throws AzDException {
+        validateLeaseIds(leaseIds);
+        return builder()
+                .location(RETENTION_LEASES_LOCATION_ID)
+                .serviceEndpoint("resource", "leases")
+                .serviceEndpoint("leaseId", "")
+                .query("ids", Utils.toString(leaseIds))
+                .apiVersion(ApiVersion.BUILD_RETENTION_LEASES)
+                .DELETE()
+                .build()
+                .executePrimitive();
+    }
+
+    private void validateLeaseIds(int[] leaseIds) {
+        Objects.requireNonNull(leaseIds, "Retention lease IDs cannot be null.");
+        if (leaseIds.length == 0) throw new IllegalArgumentException("At least one retention lease ID is required.");
     }
 
     /**

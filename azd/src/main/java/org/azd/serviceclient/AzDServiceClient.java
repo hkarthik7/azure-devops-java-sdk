@@ -22,6 +22,7 @@ import org.azd.pipelines.PipelinesBaseRequestBuilder;
 import org.azd.policy.PolicyRequestBuilder;
 import org.azd.release.ReleaseBaseRequestBuilder;
 import org.azd.security.SecurityRequestBuilder;
+import org.azd.securityroles.SecurityRolesRequestBuilder;
 import org.azd.serviceendpoint.ServiceEndpointRequestBuilder;
 import org.azd.servicehooks.ServiceHooksRequestBuilder;
 import org.azd.test.TestRequestBuilder;
@@ -220,6 +221,15 @@ public interface AzDServiceClient {
      * @throws AzDException Default Api exception handler
      */
     SecurityRequestBuilder security() throws AzDException;
+
+    /**
+     * Request builder for Security Roles APIs.
+     *
+     * @return Security roles request builder.
+     * @see <a href="https://learn.microsoft.com/en-us/rest/api/azure/devops/securityroles/?view=azure-devops-rest-7.1">Security Roles</a>
+     * @throws AzDException Default API exception handler.
+     */
+    SecurityRolesRequestBuilder securityRoles() throws AzDException;
 
     /**
      * Request builder for Service endpoint Api.

@@ -1,5 +1,8 @@
 # Changelog
 
+# 8.0.2
+- Added support for **[Security Roles Api](https://learn.microsoft.com/en-us/rest/api/azure/devops/securityroles/roleassignments?view=azure-devops-rest-7.2)**
+
 # 8.0.1
 **Re-release 8.0.0**
 - Work items batch Api is missing in `v8.0.0`, re-releasing by bumping the version.
